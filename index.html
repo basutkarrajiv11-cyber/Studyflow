@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow - Productivity</title>
+
+    <link rel="icon"
+          type="image/png"
+          href="logo.png">
+    <link rel="stylesheet" href="style-studyflow-advanced.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <img class="sidebar-logo" src="logo.png" alt="StudyFlow logo">
+            <h2>StudyFlow</h2>
+            <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="sidebar-menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <nav class="sidebar-menu" id="sidebar-menu" aria-label="Main navigation">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#timetable">Timetable</a>
+            <a href="#assignments">Assignments</a>
+            <a href="#coding">Coding</a>
+            <a href="#progress">Progress</a>
+            <a href="#pomodoro">Focus Timer</a>
+            <a href="#progress">Progress Analytics</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h2>My Dashboard</h2>
+            <span id="today"></span>
+        </header>
+
+        <section class="welcome">
+            <h1>Welcome Back!</h1>
+            <p>Make today productive. Keep learning and growing.</p>
+        </section>
+
+        <section class="stats">
+
+            <div class="card">
+                <h3>Total Tasks</h3>
+                <h1 id="totalTasks">0</h1>
+            </div>
+
+            <div class="card">
+                <h3>Completed Tasks</h3>
+                <h1 id="completedTasks">0</h1>
+            </div>
+
+            <div class="card">
+                <h3>Coding Hours</h3>
+                <h1>0</h1>
+            </div>
+
+            <div class="card">
+                <h3>Productivity</h3>
+                <h1 id="productivity">0%</h1>
+            </div>
+
+        </section>
+
+       
+<section id="timetable" class="content-box">
+
+    <h2>Daily Timetable</h2>
+
+    <div class="timetable-form">
+
+        <input
+            type="text"
+            id="activityName"
+            placeholder="Activity name"
+        >
+
+        <input
+            type="time"
+            id="startTime"
+        >
+
+        <input
+            type="time"
+            id="endTime"
+        >
+
+        <select id="activityType">
+            <option value="College">College</option>
+            <option value="Study">Study</option>
+            <option value="Coding">Coding</option>
+            <option value="Project">Project</option>
+            <option value="Break">Break</option>
+        </select>
+
+        <button onclick="addSchedule()">
+            + Add Schedule
+        </button>
+
+    </div>
+
+    <div id="scheduleList"></div>
+
+</section>
+
+<section id="progress" class="content-box">
+
+    <h2>My Progress Analytics</h2>
+
+    <div class="analytics-grid">
+
+        <div class="analytics-card">
+            <h3>Total Assignments</h3>
+            <h1 id="analyticsTotal">0</h1>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Completed</h3>
+            <h1 id="analyticsCompleted">0</h1>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Pending</h3>
+            <h1 id="analyticsPending">0</h1>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Coding Hours</h3>
+            <h1 id="analyticsCoding">0h</h1>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Scheduled Activities</h3>
+            <h1 id="analyticsActivities">0</h1>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Focus Sessions</h3>
+            <h1 id="analyticsSessions">0</h1>
+        </div>
+
+    </div>
+
+    <div class="analytics-progress">
+
+        <h3>Assignment Completion</h3>
+
+        <div class="progress-bar">
+            <div id="assignmentProgress"></div>
+        </div>
+
+        <p id="progressText">0% Completed</p>
+
+    </div>
+
+    <div class="analytics-progress">
+
+        <h3>Coding Language Distribution</h3>
+
+        <div id="languageAnalytics"></div>
+
+    </div>
+
+</section>
+<section id="assignments" class="content-box">
+
+    <h2>Assignment Manager</h2>
+
+    <div class="assignment-form">
+
+        <input
+            type="text"
+            id="assignmentName"
+            placeholder="Enter assignment name"
+        >
+
+        <input
+            type="text"
+            id="subjectName"
+            placeholder="Enter subject name"
+        >
+
+        <input
+            type="date"
+            id="deadline"
+        >
+
+        <button onclick="addAssignment()">
+            + Add Assignment
+        </button>
+
+    </div>
+
+    <div id="assignmentList"></div>
+
+</section>
+
+
+        
+<section id="coding" class="content-box">
+
+    <h2>Coding Practice Tracker</h2>
+
+    <div class="coding-form">
+
+        <select id="language">
+            <option value="C">C Programming</option>
+            <option value="C++">C++</option>
+            <option value="HTML">HTML</option>
+            <option value="CSS">CSS</option>
+            <option value="JavaScript">JavaScript</option>
+        </select>
+
+        <input
+            type="text"
+            id="codingTopic"
+            placeholder="Enter topic practised"
+        >
+
+        <input
+            type="number"
+            id="codingMinutes"
+            placeholder="Duration in minutes"
+            min="1"
+            step="1"
+        >
+
+        <button onclick="addCodingSession()">
+            + Add Practice
+        </button>
+
+    </div>
+
+    <div class="coding-summary">
+        <h3>Total Coding Time</h3>
+        <h1 id="totalCodingTime">0 minutes</h1>
+    </div>
+
+    <div id="codingList"></div>
+
+</section>
+
+<section id="pomodoro" class="content-box">
+
+    <h2>Pomodoro Focus Timer</h2>
+
+    <div class="timer-container">
+
+        <div class="timer-modes">
+            <button onclick="setTimerMode('focus')">
+                Focus
+            </button>
+
+            <button onclick="setTimerMode('short')">
+                Short Break
+            </button>
+
+            <button onclick="setTimerMode('long')">
+                Long Break
+            </button>
+        </div>
+
+<div class="timer-settings">
+    <h3>Customize Your Timer</h3>
+
+    <label>Focus (minutes)</label>
+    <input type="number" id="focusDuration" value="25" min="1">
+
+    <label>Short Break (minutes)</label>
+    <input type="number" id="shortDuration" value="5" min="1">
+
+    <label>Long Break (minutes)</label>
+    <input type="number" id="longDuration" value="15" min="1">
+
+    <button onclick="saveTimerSettings()">Save Settings</button>
+</div>
+
+        <h1 id="timerDisplay">25:00</h1>
+
+        <p id="timerStatus">Ready to Focus?</p>
+
+        <div class="timer-buttons">
+
+            <button onclick="startTimer()">
+                Start
+            </button>
+
+            <button onclick="pauseTimer()">
+                Pause
+            </button>
+
+            <button onclick="resetTimer()">
+                Reset
+            </button>
+
+        </div>
+
+        <div class="session-counter">
+            <h3>Completed Focus Sessions</h3>
+            <h1 id="sessionCount">0</h1>
+        </div>
+
+    </div>
+
+</section>
+
+        <section id="progress" class="content-box">
+            <h2>My Progress</h2>
+            <p>Your productivity progress will appear here.</p>
+        </section>
+        <div class="analytics-progress">
+    <h3>Weekly Productivity</h3>
+
+    <div class="weekly-chart" id="weeklyChart"></div>
+</div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
